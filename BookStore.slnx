@@ -1,1 +1,3 @@
-<Solution />
+<Solution>
+  <Project Path="BookStore.API/BookStore.API.csproj" />
+</Solution>
