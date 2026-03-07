@@ -1,4 +1,5 @@
-﻿using BookStore.API.Services;
+﻿using BookStore.API.Filters;
+using BookStore.API.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BookStore.API.Controllers;
@@ -15,6 +16,7 @@ public class BooksController : ControllerBase
     }
 
     [HttpGet]
+    [TypeFilter(typeof(BooksResultFilter))]
     public async Task<IActionResult> GetAll()
     {
         var books = await _booksRepository.GetBooksAsync();
@@ -28,6 +30,7 @@ public class BooksController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
+    [TypeFilter(typeof(BookResultFilter))]
     public async Task<IActionResult> GetById(Guid id)
     {
         var book = await _booksRepository.GetBookAsync(id);

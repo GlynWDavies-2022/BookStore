@@ -20,7 +20,9 @@ public class BooksRepository : IBooksRepository
 
     public async Task<Book?> GetBookAsync(Guid id)
     {
-        return await _context.Books.FirstOrDefaultAsync(book => book.Id == id);
+        return await _context.Books
+            .Include(book => book.Author)
+            .FirstOrDefaultAsync(book => book.Id == id);
     }
 
     public IEnumerable<Book> GetBooks()
