@@ -1,10 +1,22 @@
+// ------------------------------------------------------------------------------------------------
+// Application Entry Point
+// ------------------------------------------------------------------------------------------------
+
 using BookStore.API.DBContext;
 using BookStore.API.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// ------------------------------------------------------------------------------------------------
+// WebSurge Test Parameters
+// ------------------------------------------------------------------------------------------------
+
 // ThreadPool.SetMaxThreads(Environment.ProcessorCount, Environment.ProcessorCount);
+
+// ------------------------------------------------------------------------------------------------
+// Service Container
+// ------------------------------------------------------------------------------------------------
 
 builder.Services.AddControllers();
 
@@ -15,6 +27,12 @@ builder.Services.AddDbContext<BooksContext>(options =>
         builder.Configuration["ConnectionStrings:BooksDBConnectionString"]));
 
 builder.Services.AddScoped<IBooksRepository, BooksRepository>();
+
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+
+// ------------------------------------------------------------------------------------------------
+// Middleware Pipeline
+// ------------------------------------------------------------------------------------------------
 
 var app = builder.Build();
 
@@ -30,3 +48,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// ------------------------------------------------------------------------------------------------
